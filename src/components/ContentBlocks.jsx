@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, FileText, Maximize2, Minus, Plus, Presentation, Video } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, FileText, Maximize2, Minus, Play, Plus, Presentation, Video } from "lucide-react";
 
 const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
 
@@ -29,17 +29,50 @@ export function TextBlock({ block }) {
 }
 
 export function VideoBlock({ block }) {
+  const [selection, setSelection] = useState(null);
+  const playlist = block.playlistId;
+  const videoId = selection?.id ?? block.videos?.[0]?.id ?? block.youtubeId;
+  const params = new URLSearchParams({ rel: "0" });
+  if (playlist) {
+    params.set("list", playlist);
+    params.set("playsinline", "1");
+    if (selection) params.set("autoplay", "1");
+  }
+
   return (
     <section className="content-block" id={block.id}>
       <BlockHeader block={block} icon={Video} />
-      <div className="video-frame">
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${block.youtubeId}?rel=0`}
-          title={block.title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        />
+      <div className={playlist ? "video-playlist" : undefined}>
+        <div className="video-frame">
+          <iframe
+            key={selection?.revision ?? 0}
+            src={`https://www.youtube-nocookie.com/embed/${videoId}?${params}`}
+            title={block.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+        {playlist && (
+          <div className="video-playlist-panel">
+            <h3>Spellista</h3>
+            <ol>
+              {block.videos.map((video) => (
+                <li key={video.id}>
+                  <button type="button" onClick={() => setSelection((previous) => ({
+                    id: video.id,
+                    revision: (previous?.revision ?? 0) + 1,
+                  }))}>
+                    <span>{video.title}</span><Play size={16} aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <a href={`https://www.youtube.com/playlist?list=${playlist}`} target="_blank" rel="noopener noreferrer">
+              Öppna spellistan på YouTube <ExternalLink size={15} aria-hidden="true" />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

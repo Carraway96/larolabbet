@@ -162,7 +162,7 @@ p { line-height: 1.72; }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 60px; color: #71808a; font-size: .72rem; }
 .breadcrumbs a { text-decoration: none; }
 .work-hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(40px, 7vw, 100px); align-items: end; }
-.work-hero h1 { margin-bottom: 23px; }
+.work-hero h1 { margin-bottom: 23px; overflow-wrap: anywhere; hyphens: auto; }
 .work-hero-grid > div:first-child > p { max-width: 720px; color: var(--ink-soft); font-size: 1.07rem; }
 .work-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
 .work-meta span { padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent); border-radius: 999px; background: rgba(255,255,255,.5); color: var(--ink-soft); font-size: .7rem; }
@@ -190,6 +190,19 @@ p { line-height: 1.72; }
 .callout span { font-size: .82rem; line-height: 1.55; }
 .video-frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 18px; background: #0e1e2a; box-shadow: 0 20px 50px rgba(24,52,74,.16); }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-playlist { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 30%); align-items: start; gap: 18px; }
+.video-playlist .video-frame { width: 100%; min-height: 200px; }
+.video-playlist-panel { padding: 14px; border: 1px solid #cbd0d0; border-radius: 18px; background: #f7f7f5; }
+.video-playlist-panel h3 { margin: 0 0 8px; font-size: 1rem; }
+.video-playlist-panel ol { margin: 0; padding-inline-start: 1.65rem; }
+.video-playlist-panel li::marker { color: var(--ink-soft); font-weight: 700; }
+.video-playlist-panel button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 7px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; font: inherit; font-size: .86rem; font-weight: 700; text-align: left; }
+.video-playlist-panel button:hover, .video-playlist-panel button:focus-visible { background: white; }
+.video-playlist-panel svg { flex: none; }
+.video-playlist-panel a { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; color: var(--ink); font-size: .8rem; text-decoration: underline; }
+@media (max-width: 760px) {
+  .video-playlist { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
 
 .slideshow { margin: 0; overflow: hidden; border: 1px solid #263845; border-radius: 18px; background: #101b23; color: white; }
 .slideshow:fullscreen { display: grid; align-content: center; border: 0; border-radius: 0; background: #071019; }

@@ -42,6 +42,14 @@ export const subjects = [
         status: "published",
         icon: "landmark",
       },
+      {
+        id: "samhallsekonomi",
+        title: "Samhällsekonomi",
+        description: "Utbud och efterfrågan, konjunkturer och det ekonomiska kretsloppet.",
+        meta: "5 filmer · 27 bilder · checklista",
+        status: "published",
+        icon: "wallet",
+      },
     ],
   },
   {
@@ -155,7 +163,70 @@ const hinduismBuddhismSlides = Array.from(
   (_, index) => `content/hinduism-och-buddhism/slides/slide-${String(index + 1).padStart(2, "0")}.webp`,
 );
 
+const economicsSlides = Array.from(
+  { length: 27 },
+  (_, index) => `content/samhallsekonomi/slides/slide-${String(index + 1).padStart(2, "0")}.webp`,
+);
+
 export const workAreas = {
+  samhallsekonomi: {
+    id: "samhallsekonomi",
+    subjectId: "samhallskunskap",
+    title: "Samhällsekonomi",
+    kicker: "Samhällskunskap",
+    lead: "Undersök hur priser formas, varför ekonomin går upp och ner och hur hushåll, företag, banker och offentlig sektor hänger ihop.",
+    duration: "Arbetsområde",
+    updated: "Uppdaterat december 2026",
+    goals: [
+      "Förklara hur utbud och efterfrågan påverkar priset",
+      "Beskriva vad som kännetecknar hög- och lågkonjunktur och förklara vad inflation innebär",
+      "Förklara varför vi betalar skatt och jämföra marknadsekonomi, planekonomi och blandekonomi",
+      "Beskriva det ekonomiska kretsloppet och förklara vilka resurser som behövs för produktion",
+    ],
+    blocks: [
+      {
+        id: "oversikt",
+        type: "text",
+        eyebrow: "Start",
+        title: "Det här ska vi undersöka",
+        paragraphs: [
+          "Varför förändras priset på en vara? Börja med utbud och efterfrågan. Undersök sedan vad som händer med jobb, konsumtion och priser när ekonomin går upp eller ner.",
+          "Följ hur pengar rör sig mellan hushåll, företag, banker och offentlig sektor. Du får också jämföra ekonomiska system och undersöka vilka resurser företag behöver för att producera varor och tjänster.",
+        ],
+      },
+      {
+        id: "filmer",
+        type: "video",
+        eyebrow: "Se",
+        title: "Filmer om samhällsekonomi",
+        description: "Välj en film i avsnittslistan. När filmen tar slut kan spelaren fortsätta med nästa avsnitt.",
+        playlistId: "PLblLctcxe98J5a3hs4T2tK5adXmQtDgxy",
+        videos: [
+          { id: "CZAURW-lRQE", title: "Konjunkturer och inflation" },
+          { id: "CvnLRo6rp6Y", title: "Skatt" },
+          { id: "DCl_u61AuC4", title: "Ekonomiska system" },
+          { id: "3VlaL8FJXKY", title: "Det ekonomiska kretsloppet" },
+          { id: "2TjgROGmUxs", title: "Produktionsfaktorer" },
+        ],
+      },
+      {
+        id: "presentation",
+        type: "slideshow",
+        eyebrow: "Bläddra",
+        title: "Presentation om samhällsekonomi",
+        description: "Bläddra med pilarna eller välj en bild i miniatyrerna. Bild 22 visar det ekonomiska kretsloppet.",
+        images: economicsSlides,
+      },
+      {
+        id: "checklista",
+        type: "document",
+        eyebrow: "Repetera",
+        title: "Checklista inför provet i samhällsekonomi",
+        description: "Använd checklistan för att repetera frågorna och öva på att förklara begreppen med egna ord.",
+        images: ["content/samhallsekonomi/documents/checklista-01.webp"],
+      },
+    ],
+  },
   "jordens-inre-och-yttre-krafter": {
     id: "jordens-inre-och-yttre-krafter",
     subjectId: "geografi",
