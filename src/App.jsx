@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import SiteLayout from "./components/SiteLayout";
 import HomePage from "./pages/HomePage";
 import SubjectPage from "./pages/SubjectPage";
@@ -9,6 +9,7 @@ import ConceptTrainingPage from "./pages/ConceptTrainingPage";
 import EgyptTrainingPage from "./pages/EgyptTrainingPage";
 
 const GeographyGamePage = lazy(() => import("./pages/GeographyGamePage"));
+const EconomicsPage = lazy(() => import("./pages/EconomicsPage"));
 
 export default function App() {
   return (
@@ -17,6 +18,10 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="amne/:subjectId" element={<SubjectPage />} />
         <Route path="arbetsomrade/:areaId" element={<WorkAreaPage />} />
+        <Route path="arbetsomrade/samhallsekonomi/kretsloppslabbet" element={
+          <Suspense fallback={<p>Laddar spelet…</p>}><EconomicsPage /></Suspense>
+        } />
+        <Route path="arbetsomrade/samhallsekonomi/konjunkturkollen" element={<Navigate to="/arbetsomrade/samhallsekonomi/kretsloppslabbet" replace />} />
         <Route path="arbetsomrade/demokrati-diktatur-medier/begreppstraning" element={<ConceptTrainingPage />} />
         <Route path="arbetsomrade/flodkulturen-i-egypten/spel" element={<EgyptTrainingPage />} />
         <Route path="arbetsomrade/jordens-inre-och-yttre-krafter/geografispel" element={<Suspense fallback={<p className="geo-loading" role="status">Laddar Världskollen…</p>}><GeographyGamePage /></Suspense>} />
