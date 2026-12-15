@@ -45,6 +45,7 @@ export default function WorkAreaPage() {
       </section>
 
       {areaId === "demokrati-diktatur-medier" && <AreaNavigation />}
+      {areaId === "samhallsekonomi" && <AreaNavigation areaId={areaId} />}
       {areaId === "flodkulturen-i-egypten" && <AreaNavigation areaId={areaId} trainingLabel="Egyptens tre riken – spel" trainingPath="spel" />}
       {areaId === "jordens-inre-och-yttre-krafter" && <AreaNavigation areaId={areaId} trainingLabel="Världskollen – geografispel" trainingPath="geografispel" />}
       <nav className="on-page-nav" aria-label="På den här sidan">
