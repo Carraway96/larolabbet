@@ -68,10 +68,6 @@ export const subjects = [
         status: "published",
         icon: "earth",
       },
-      { id: "kartan-och-varlden", title: "Kartan & världen", description: "Kartor, koordinater och geografiska mönster.", status: "planned", icon: "map" },
-      { id: "klimat-och-vegetation", title: "Klimat & vegetation", description: "Klimatzoner, väder och jordens ekosystem.", status: "planned", icon: "cloud-sun" },
-      { id: "resurser-och-hallbarhet", title: "Resurser & hållbarhet", description: "Naturresurser, konsumtion och hållbar utveckling.", status: "planned", icon: "leaf" },
-      { id: "befolkning-och-migration", title: "Befolkning & migration", description: "Var människor bor, flyttar och formar samhällen.", status: "planned", icon: "users" },
     ],
   },
   {
